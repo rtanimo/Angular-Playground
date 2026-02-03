@@ -1,0 +1,106 @@
+<div [hidden]="submitted">
+  <h1>Employee</h1>
+  <form #employeeForm="ngForm" class="container-fluid" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <!-- Row: 1 -->
+      <div class="row">
+        <div class="col-md-3">
+          <label for="fname">First Name*</label>
+          <input
+            type="text"
+            class="form-control"
+            id="fname"
+            required
+            [(ngModel)]="emp.fname"
+            name="fname"
+            #fname="ngModel"
+          />
+
+          <div
+            [hidden]="fname.valid || fname.pristine"
+            class="alert alert-danger"
+          >
+            First name is required
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <label for="lname">Last Name*</label>
+          <input
+            type="text"
+            class="form-control"
+            id="lname"
+            required
+            [(ngModel)]="emp.lname"
+            name="lname"
+            #lname="ngModel"
+          />
+          <div
+            [hidden]="lname.valid || lname.pristine"
+            class="alert alert-danger"
+          >
+            Last name is required
+          </div>
+        </div>
+      </div>
+
+      <!-- Row: 2-->
+      <div class="row">
+        <div class="col-md-4">
+          <label for="skill">Skills: </label>
+          <select
+            class="form-control"
+            id="skill"
+            required
+            [(ngModel)]="emp.skill"
+            name="skill"
+          >
+            @for (skill of skills; track $index) {
+              <option [value]="skill">{{ skill }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <!-- Row: 3 -->
+      <div class="row" style="margin-top: 10px">
+        <div class="col-md-2">
+          <button
+            type="button"
+            class="btn btn-default"
+            (click)="newEmp(); employeeForm.reset()"
+          >
+            New Employee
+          </button>
+        </div>
+      </div>
+      <div class="row" style="margin-top: 10px">
+        <div class="col-md-2">
+          <button
+            type="submit"
+            class="btn btn-success"
+            [disabled]="!employeeForm.form.valid"
+          >
+            Submit
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<div [hidden]="!submitted">
+  <h2>You submitted the following:</h2>
+  <div class="row">
+    <div class="col-xs-3">Name</div>
+    <div class="col-xs-9">{{ emp.fname }} {{ emp.lname }}</div>
+  </div>
+  <div class="row">
+    <div class="col-xs-3">Skill</div>
+    <div class="col-xs-9">{{ emp.skill }}</div>
+  </div>
+  <br />
+  <button type="submit" class="btn btn-primary" (click)="submitted = false">
+    Edit
+  </button>
+</div>
